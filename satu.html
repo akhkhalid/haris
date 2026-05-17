@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HD Konveksi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .float-anim {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+    }
+
+    .diagonal-bg {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+    }
+
+    .mesh-gradient {
+      background:
+        radial-gradient(at 20% 20%, rgba(245, 158, 11, 0.15) 0%, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(239, 68, 68, 0.1) 0%, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+    }
+
+    .brand-tag {
+      background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.15));
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+
+    .scroll-indicator {
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(10px); opacity: 0.5; }
+    }
+
+    .stripe-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(245,158,11,0.03) 10px,
+        rgba(245,158,11,0.03) 20px
+      );
+    }
+
+    .product-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(239,68,68,0.2));
+      border: 1px solid rgba(245,158,11,0.2);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto diagonal-bg" style="font-family: 'Outfit', sans-serif;"><!-- Mesh overlay -->
+   <div class="mesh-gradient stripe-pattern" style="min-height: 100%;"><!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar" style="background: rgba(15,15,15,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(245,158,11,0.1);">
+     <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-weight:900;color:#0f0f0f;font-size:16px;">
+        HD
+       </div>
+       <div><span id="nav-brand" class="font-bold text-white text-lg" style="letter-spacing:-0.5px;">HD Konveksi</span>
+        <div class="text-xs" style="color: rgba(245,158,11,0.8); letter-spacing: 2px; font-weight: 600;">
+         TASIKMALAYA
+        </div>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#produk" class="text-sm font-medium transition-colors" style="color: rgba(255,255,255,0.6);" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Produk</a> <a href="#tentang" class="text-sm font-medium transition-colors" style="color: rgba(255,255,255,0.6);" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Tentang</a> <a href="#lokasi" class="text-sm font-medium transition-colors" style="color: rgba(255,255,255,0.6);" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Lokasi</a> <a href="https://wa.me/62" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full text-sm font-semibold transition-all" style="background: linear-gradient(135deg,#f59e0b,#ef4444); color: #0f0f0f;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" id="nav-cta">Hubungi Kami</a>
+      </div>
+     </div>
+    </nav><!-- Hero Section -->
+    <header class="relative" style="padding: 160px 24px 100px;">
+     <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+      <div class="flex-1 fade-up">
+       <div class="brand-tag inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-6" style="color: #f59e0b;">
+        MELAYANI SELURUH INDONESIA 🇮🇩
+       </div>
+       <h1 id="hero-title" class="text-5xl md:text-7xl font-black leading-tight" style="color: #ffffff; letter-spacing: -2px;">HD <span class="gradient-text">Konveksi</span></h1>
+       <p id="hero-subtitle" class="text-xl md:text-2xl mt-6 leading-relaxed" style="color: rgba(255,255,255,0.5); font-weight: 300; max-width: 520px;">Konveksi terpercaya dari Tasikmalaya untuk kebutuhan pakaian custom terbaik Anda.</p>
+       <div class="flex flex-wrap gap-4 mt-10"><a href="https://wa.me/62" target="_blank" rel="noopener noreferrer" id="hero-cta" class="px-8 py-4 rounded-full font-bold text-lg transition-all pulse-glow flex items-center gap-2" style="background: linear-gradient(135deg,#f59e0b,#ef4444); color: #0f0f0f;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <i data-lucide="message-circle" style="width:20px;height:20px;"></i> <span>Pesan Sekarang</span> </a> <a href="#produk" class="px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center gap-2" style="border: 2px solid rgba(245,158,11,0.4); color: #f59e0b; background: transparent;" onmouseover="this.style.borderColor='#f59e0b';this.style.background='rgba(245,158,11,0.1)'" onmouseout="this.style.borderColor='rgba(245,158,11,0.4)';this.style.background='transparent'"> <i data-lucide="eye" style="width:20px;height:20px;"></i> Lihat Produk </a>
+       </div><!-- Brand badges -->
+       <div class="flex flex-wrap gap-3 mt-10">
+        <div class="brand-tag px-4 py-2 rounded-lg flex items-center gap-2"><span style="color:#f59e0b;font-weight:700;font-size:14px;">⚡ OSOX SPORT</span> <span style="color:rgba(255,255,255,0.4);font-size:12px;">Jersey</span>
+        </div>
+        <div class="brand-tag px-4 py-2 rounded-lg flex items-center gap-2"><span style="color:#ef4444;font-weight:700;font-size:14px;">🏷️ HD_Konveksi</span> <span style="color:rgba(255,255,255,0.4);font-size:12px;">Non-Jersey</span>
+        </div>
+       </div>
+      </div><!-- Hero visual -->
+      <div class="flex-1 flex justify-center fade-up stagger-3">
+       <div class="relative float-anim">
+        <div style="width:320px;height:380px;border-radius:30px;background:linear-gradient(160deg,rgba(245,158,11,0.2),rgba(239,68,68,0.15),rgba(99,102,241,0.1));border:1px solid rgba(245,158,11,0.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;backdrop-filter:blur(10px);">
+         <div style="font-size:80px;">
+          🧵
+         </div>
+         <div style="color:#fff;font-weight:800;font-size:28px;letter-spacing:-1px;">
+          Quality First
+         </div>
+         <div style="color:rgba(255,255,255,0.4);font-size:14px;text-align:center;padding:0 30px;">
+          Kualitas jahitan rapi, bahan premium, pengerjaan cepat
+         </div>
+         <div class="flex gap-6 mt-2">
+          <div class="text-center">
+           <div style="color:#f59e0b;font-weight:800;font-size:24px;">
+            500+
+           </div>
+           <div style="color:rgba(255,255,255,0.3);font-size:11px;">
+            Klien
+           </div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+          <div class="text-center">
+           <div style="color:#ef4444;font-weight:800;font-size:24px;">
+            34
+           </div>
+           <div style="color:rgba(255,255,255,0.3);font-size:11px;">
+            Provinsi
+           </div>
+          </div>
+         </div>
+        </div><!-- Floating accents -->
+        <div style="position:absolute;top:-20px;right:-20px;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:28px;animation:float 4s ease-in-out infinite reverse;">
+         👕
+        </div>
+        <div style="position:absolute;bottom:40px;left:-30px;width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:24px;animation:float 5s ease-in-out 1s infinite;">
+         🏆
+        </div>
+       </div>
+      </div>
+     </div><!-- Scroll indicator -->
+     <div class="flex justify-center mt-16 scroll-indicator"><i data-lucide="chevron-down" style="width:28px;height:28px;color:rgba(245,158,11,0.5);"></i>
+     </div>
+    </header><!-- Products Section -->
+    <section id="produk" style="padding: 80px 24px;">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center fade-up mb-16">
+       <div class="brand-tag inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="color:#f59e0b;">
+        PRODUK KAMI
+       </div>
+       <h2 class="text-4xl md:text-5xl font-black" style="color:#fff;letter-spacing:-1.5px;">Apa yang Kami <span class="gradient-text">Buat?</span></h2>
+       <p class="mt-4 text-lg" style="color:rgba(255,255,255,0.4);max-width:500px;margin-left:auto;margin-right:auto;">Berbagai jenis pakaian custom berkualitas tinggi untuk kebutuhan Anda</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Jersey -->
+       <div class="card-hover fade-up stagger-1 rounded-2xl p-6" style="background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.15);backdrop-filter:blur(10px);">
+        <div class="product-icon mb-5">
+         ⚽
+        </div>
+        <h3 class="text-xl font-bold" style="color:#fff;">Jersey</h3>
+        <div class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(245,158,11,0.15);color:#f59e0b;">
+         Brand: OSOX SPORT
+        </div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,0.4);">Jersey futsal, sepak bola, basket, badminton, dan e-sport dengan desain custom full sublimation printing.</p>
+       </div><!-- Kaos -->
+       <div class="card-hover fade-up stagger-2 rounded-2xl p-6" style="background:rgba(255,255,255,0.03);border:1px solid rgba(239,68,68,0.15);backdrop-filter:blur(10px);">
+        <div class="product-icon mb-5">
+         👕
+        </div>
+        <h3 class="text-xl font-bold" style="color:#fff;">Kaos</h3>
+        <div class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(239,68,68,0.15);color:#ef4444;">
+         Brand: HD_Konveksi
+        </div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,0.4);">Kaos oblong, polo shirt, kaos event, dan kaos komunitas dengan sablon berkualitas tinggi.</p>
+       </div><!-- Kemeja -->
+       <div class="card-hover fade-up stagger-3 rounded-2xl p-6" style="background:rgba(255,255,255,0.03);border:1px solid rgba(99,102,241,0.15);backdrop-filter:blur(10px);">
+        <div class="product-icon mb-5">
+         👔
+        </div>
+        <h3 class="text-xl font-bold" style="color:#fff;">Kemeja</h3>
+        <div class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(99,102,241,0.15);color:#6366f1;">
+         Brand: HD_Konveksi
+        </div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,0.4);">Kemeja formal, semi-formal, dan PDH/PDL untuk kebutuhan kantor dan organisasi.</p>
+       </div><!-- Jaket -->
+       <div class="card-hover fade-up stagger-4 rounded-2xl p-6" style="background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.15);backdrop-filter:blur(10px);">
+        <div class="product-icon mb-5">
+         🧥
+        </div>
+        <h3 class="text-xl font-bold" style="color:#fff;">Jaket</h3>
+        <div class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(245,158,11,0.15);color:#f59e0b;">
+         Brand: HD_Konveksi
+        </div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,0.4);">Jaket bomber, hoodie, jaket coach, dan windbreaker dengan bordir atau sablon custom.</p>
+       </div><!-- Seragam Olahraga -->
+       <div class="card-hover fade-up stagger-5 rounded-2xl p-6" style="background:rgba(255,255,255,0.03);border:1px solid rgba(239,68,68,0.15);backdrop-filter:blur(10px);">
+        <div class="product-icon mb-5">
+         🏃
+        </div>
+        <h3 class="text-xl font-bold" style="color:#fff;">Seragam Olahraga</h3>
+        <div class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(239,68,68,0.15);color:#ef4444;">
+         Brand: HD_Konveksi
+        </div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,0.4);">Training suit, celana training, dan seragam olahraga sekolah hingga perusahaan.</p>
+       </div><!-- Custom -->
+       <div class="card-hover fade-up stagger-5 rounded-2xl p-6 flex flex-col items-center justify-center text-center" style="background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1));border:1px dashed rgba(245,158,11,0.4);">
+        <div style="font-size:40px;margin-bottom:12px;">
+         ✨
+        </div>
+        <h3 class="text-xl font-bold gradient-text">Custom Lainnya</h3>
+        <p class="mt-2 text-sm" style="color:rgba(255,255,255,0.4);">Punya kebutuhan lain? Kami siap membantu mewujudkan desain Anda!</p><a href="https://wa.me/62" target="_blank" rel="noopener noreferrer" class="mt-4 px-6 py-2 rounded-full text-sm font-semibold transition-all" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#0f0f0f;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Konsultasi Gratis</a>
+       </div>
+      </div>
+     </div>
+    </section><!-- Why Us Section -->
+    <section id="tentang" style="padding: 80px 24px;">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center fade-up mb-16">
+       <div class="brand-tag inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="color:#f59e0b;">
+        KENAPA HD KONVEKSI?
+       </div>
+       <h2 class="text-4xl md:text-5xl font-black" style="color:#fff;letter-spacing:-1.5px;">Keunggulan <span class="gradient-text">Kami</span></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+       <div class="fade-up stagger-1 text-center p-6 rounded-2xl" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-size:48px;margin-bottom:16px;">
+         🎨
+        </div>
+        <h3 class="font-bold text-lg" style="color:#fff;">Desain Bebas</h3>
+        <p class="mt-2 text-sm" style="color:rgba(255,255,255,0.4);">Request desain sesuai keinginan atau gunakan jasa desainer kami</p>
+       </div>
+       <div class="fade-up stagger-2 text-center p-6 rounded-2xl" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-size:48px;margin-bottom:16px;">
+         ⚡
+        </div>
+        <h3 class="font-bold text-lg" style="color:#fff;">Pengerjaan Cepat</h3>
+        <p class="mt-2 text-sm" style="color:rgba(255,255,255,0.4);">Proses produksi tepat waktu dengan quality control ketat</p>
+       </div>
+       <div class="fade-up stagger-3 text-center p-6 rounded-2xl" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-size:48px;margin-bottom:16px;">
+         🚚
+        </div>
+        <h3 class="font-bold text-lg" style="color:#fff;">Kirim Se-Indonesia</h3>
+        <p class="mt-2 text-sm" style="color:rgba(255,255,255,0.4);">Melayani pengiriman ke seluruh 34 provinsi di Indonesia</p>
+       </div>
+       <div class="fade-up stagger-4 text-center p-6 rounded-2xl" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-size:48px;margin-bottom:16px;">
+         💰
+        </div>
+        <h3 class="font-bold text-lg" style="color:#fff;">Harga Bersaing</h3>
+        <p class="mt-2 text-sm" style="color:rgba(255,255,255,0.4);">Harga konveksi langsung dari pusat produksi Tasikmalaya</p>
+       </div>
+      </div><!-- About text -->
+      <div class="fade-up mt-16 rounded-2xl p-8 md:p-12" style="background:rgba(255,255,255,0.02);border:1px solid rgba(245,158,11,0.1);">
+       <p id="about-text" class="text-lg leading-relaxed text-center" style="color:rgba(255,255,255,0.5);max-width:700px;margin:0 auto;">HD Konveksi adalah usaha konveksi yang berlokasi di Kota Tasikmalaya, Jawa Barat. Kami memproduksi berbagai jenis pakaian custom dengan kualitas terbaik. Untuk produk jersey, kami menggunakan brand <strong style="color:#f59e0b;">OSOX SPORT</strong>, sementara produk non-jersey menggunakan brand <strong style="color:#ef4444;">HD_Konveksi</strong>.</p>
+      </div>
+     </div>
+    </section><!-- Location Section -->
+    <section id="lokasi" style="padding: 80px 24px;">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center fade-up mb-12">
+       <div class="brand-tag inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="color:#f59e0b;">
+        LOKASI KAMI
+       </div>
+       <h2 class="text-4xl md:text-5xl font-black" style="color:#fff;letter-spacing:-1.5px;">Temukan <span class="gradient-text">Kami</span></h2>
+      </div>
+      <div class="fade-up rounded-2xl overflow-hidden" style="border:1px solid rgba(245,158,11,0.15);">
+       <div class="p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-6" style="background:rgba(255,255,255,0.03);">
+        <div class="flex-1">
+         <div class="flex items-start gap-3"><i data-lucide="map-pin" style="width:24px;height:24px;color:#f59e0b;flex-shrink:0;margin-top:2px;"></i>
+          <div>
+           <h3 class="font-bold text-lg" style="color:#fff;">Alamat Workshop</h3>
+           <p class="mt-1 text-sm leading-relaxed" style="color:rgba(255,255,255,0.4);">Jl. Panyingkiran II RT.01 RW.03<br>
+             Kelurahan Panyingkiran, Kecamatan Indihiang<br>
+             Kota Tasikmalaya, Jawa Barat</p>
+          </div>
+         </div>
+        </div><a href="https://maps.app.goo.gl/E2Y2ExrVD9yskqJa6" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full font-semibold text-sm transition-all flex items-center gap-2 whitespace-nowrap" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#0f0f0f;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <i data-lucide="navigation" style="width:16px;height:16px;"></i> Buka di Google Maps </a>
+       </div>
+      </div>
+     </div>
+    </section><!-- CTA Section -->
+    <section style="padding: 80px 24px;">
+     <div class="max-w-3xl mx-auto text-center fade-up">
+      <div class="rounded-3xl p-10 md:p-16" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.1));border:1px solid rgba(245,158,11,0.2);">
+       <div style="font-size:56px;margin-bottom:20px;">
+        🤝
+       </div>
+       <h2 class="text-3xl md:text-4xl font-black" style="color:#fff;letter-spacing:-1px;">Siap Memesan?</h2>
+       <p class="mt-4 text-lg" style="color:rgba(255,255,255,0.5);">Konsultasikan kebutuhan konveksi Anda sekarang. Gratis!</p><a href="https://wa.me/62" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 mt-8 px-10 py-5 rounded-full font-bold text-xl transition-all pulse-glow" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#0f0f0f;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"> <i data-lucide="message-circle" style="width:24px;height:24px;"></i> Chat via WhatsApp </a>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer style="padding: 40px 24px; border-top: 1px solid rgba(255,255,255,0.05);">
+     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p id="footer-text" class="text-sm" style="color:rgba(255,255,255,0.3);">© 2024 HD Konveksi. Tasikmalaya, Jawa Barat.</p>
+      <div class="flex items-center gap-6"><span class="text-xs font-semibold" style="color:#f59e0b;">OSOX SPORT</span> <span style="color:rgba(255,255,255,0.1);">|</span> <span class="text-xs font-semibold" style="color:#ef4444;">HD_Konveksi</span>
+      </div>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Element SDK
+    const defaultConfig = {
+      hero_title: 'HD Konveksi',
+      hero_subtitle: 'Konveksi terpercaya dari Tasikmalaya untuk kebutuhan pakaian custom terbaik Anda.',
+      cta_text: 'Pesan Sekarang',
+      about_text: 'HD Konveksi adalah usaha konveksi yang berlokasi di Kota Tasikmalaya, Jawa Barat. Kami memproduksi berbagai jenis pakaian custom dengan kualitas terbaik.',
+      footer_text: '© 2024 HD Konveksi. Tasikmalaya, Jawa Barat.',
+      background_color: '#0f0f0f',
+      surface_color: '#1a1a2e',
+      text_color: '#ffffff',
+      primary_action_color: '#f59e0b',
+      secondary_action_color: '#ef4444',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+
+      // Text content
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.innerHTML = c.hero_title.replace('Konveksi', '<span class="gradient-text">Konveksi</span>');
+
+      const heroSub = document.getElementById('hero-subtitle');
+      if (heroSub) heroSub.textContent = c.hero_subtitle;
+
+      const heroCta = document.getElementById('hero-cta');
+      if (heroCta) heroCta.querySelector('span').textContent = c.cta_text;
+
+      const aboutText = document.getElementById('about-text');
+      if (aboutText) aboutText.innerHTML = c.about_text + ' Untuk produk jersey, kami menggunakan brand <strong style="color:' + c.primary_action_color + ';">OSOX SPORT</strong>, sementara produk non-jersey menggunakan brand <strong style="color:' + c.secondary_action_color + ';">HD_Konveksi</strong>.';
+
+      const footerText = document.getElementById('footer-text');
+      if (footerText) footerText.textContent = c.footer_text;
+
+      // Colors
+      const wrapper = document.getElementById('app-wrapper');
+      if (wrapper) wrapper.style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${c.surface_color} 50%, #16213e 100%)`;
+
+      // Font
+      const fontStack = `${c.font_family}, sans-serif`;
+      if (wrapper) wrapper.style.fontFamily = fontStack;
+
+      // Font size scaling
+      const base = c.font_size;
+      document.querySelectorAll('h1').forEach(el => el.style.fontSize = '');
+      document.querySelectorAll('h2').forEach(el => el.style.fontSize = (base * 2.5) + 'px');
+      document.querySelectorAll('p').forEach(el => { if (!el.closest('.product-icon')) el.style.fontSize = base + 'px'; });
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return {
+          recolorables: [
+            { get: () => c.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => c.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => c.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => c.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+            { get: () => c.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => c.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => c.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        };
+      },
+      mapToEditPanelValues: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return new Map([
+          ['hero_title', c.hero_title],
+          ['hero_subtitle', c.hero_subtitle],
+          ['cta_text', c.cta_text],
+          ['about_text', c.about_text],
+          ['footer_text', c.footer_text]
+        ]);
+      }
+    });
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fcd3bb3e45fe77a',t:'MTc3ODk2NDQwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio – Web Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ─── RESET & VARS ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink:    #0b0c0e;
+  --ink2:   #141518;
+  --ink3:   #1c1d21;
+  --paper:  #f4f1eb;
+  --cream:  #faf8f3;
+  --accent: #c8a96e;
+  --accent2:#e8c98a;
+  --dim:    #5a5b60;
+  --border: rgba(255,255,255,0.07);
+  --r:      14px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid rgba(200,169,110,0.55);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform .12s ease, width .2s, height .2s, opacity .2s;
+}
+body:has(a:hover) .cursor { width: 16px; height: 16px; background: var(--accent2); }
+body:has(a:hover) .cursor-ring { width: 54px; height: 54px; opacity: .6; }
+
+/* ─── NAV ───────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 6%;
+  mix-blend-mode: normal;
+}
+nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(11,12,14,.9) 0%, transparent 100%);
+  pointer-events: none;
+}
+.nav-brand {
+  position: relative; z-index: 1;
+  font-family: 'Syne', sans-serif;
+  font-size: .95rem; font-weight: 800;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-brand em { color: var(--accent); font-style: normal; }
+.nav-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 32px;
+}
+.nav-right a {
+  font-size: .72rem; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,.55);
+  text-decoration: none; transition: color .2s;
+}
+.nav-right a:hover { color: var(--accent); }
+.nav-cta {
+  border: 1px solid rgba(200,169,110,.5) !important;
+  color: var(--accent) !important;
+  padding: 9px 22px; border-radius: 50px;
+}
+.nav-cta:hover { background: rgba(200,169,110,.12) !important; }
+
+/* ─── HERO ──────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 6% 80px;
+  position: relative; overflow: hidden;
+}
+
+/* noise grain */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none; opacity: .5;
+}
+
+/* gold orb */
+.hero-orb {
+  position: absolute; top: -10%; right: -5%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle at 40% 40%,
+    rgba(200,169,110,.22) 0%,
+    rgba(200,169,110,.06) 45%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-30px) scale(1.04); }
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+/* hero text */
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+  animation: fadeUp .7s ease both;
+}
+.eyebrow-line { width: 40px; height: 1px; background: var(--accent); }
+.eyebrow-text {
+  font-size: .68rem; font-weight: 500; letter-spacing: 3.5px;
+  text-transform: uppercase; color: var(--accent);
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  line-height: 1.05; font-weight: 900;
+  color: #fff;
+  animation: fadeUp .8s .1s ease both;
+}
+.hero-title em {
+  display: block; font-style: italic;
+  color: var(--accent); font-weight: 700;
+}
+.hero-desc {
+  margin-top: 24px; max-width: 420px;
+  font-size: .9rem; font-weight: 300; line-height: 1.8;
+  color: rgba(255,255,255,.55);
+  animation: fadeUp .8s .2s ease both;
+}
+.hero-meta {
+  margin-top: 40px; display: flex; align-items: center; gap: 36px;
+  animation: fadeUp .8s .3s ease both;
+}
+.hero-stat .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800; color: #fff; line-height: 1;
+}
+.hero-stat .lbl {
+  font-size: .65rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,.4); margin-top: 4px;
+}
+.meta-sep { width: 1px; height: 40px; background: rgba(255,255,255,.12); }
+
+/* hero scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeUp 1s .6s ease both; z-index: 2;
+}
+.scroll-hint span {
+  font-size: .6rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(200,169,110,.7), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: .4; transform: scaleY(1); }
+  50%      { opacity: 1; transform: scaleY(1.15); }
+}
+
+/* hero right — preview grid */
+.hero-preview {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  animation: fadeUp .9s .15s ease both;
+}
+.prev-card {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4/3;
+  position: relative;
+  transition: transform .35s ease;
+}
+.prev-card:hover { transform: scale(1.04) rotate(-1deg); }
+.prev-card:nth-child(2) { margin-top: 24px; }
+.prev-card:nth-child(4) { margin-top: -24px; }
+.prev-screen {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+}
+/* mini mock screens */
+.ms-bar { height: 22px; display: flex; align-items: center; padding: 0 10px; gap: 5px; }
+.ms-dot { width: 6px; height: 6px; border-radius: 50%; }
+.ms-body { flex: 1; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+.ms-line { border-radius: 2px; }
+.ms-rect { border-radius: 4px; }
+
+/* card 1 – dark e-commerce */
+.pc1 .ms-bar    { background: #0f0f14; }
+.pc1 .ms-dot:nth-child(1) { background: #ff5f57; }
+.pc1 .ms-dot:nth-child(2) { background: #febc2e; }
+.pc1 .ms-dot:nth-child(3) { background: #28c840; }
+.pc1 .ms-body   { background: #13131a; }
+.pc1 .ms-line   { background: rgba(200,169,110,.25); height: 5px; width: 60%; }
+.pc1 .ms-rect   { background: rgba(200,169,110,.15); height: 28px; }
+
+/* card 2 – light saas */
+.pc2 .ms-bar    { background: #e8f0fe; }
+.pc2 .ms-dot:nth-child(1) { background: #ff5f57; }
+.pc2 .ms-dot:nth-child(2) { background: #febc2e; }
+.pc2 .ms-dot:nth-child(3) { background: #28c840; }
+.pc2 .ms-body   { background: #f0f4ff; }
+.pc2 .ms-line   { background: #3b5bdb; height: 5px; width: 70%; }
+.pc2 .ms-rect   { background: #fff; height: 28px; border: 1px solid #e0e7ff; }
+
+/* card 3 – dark agency */
+.pc3 .ms-bar    { background: #0e1117; }
+.pc3 .ms-dot:nth-child(1) { background: #ff5f57; }
+.pc3 .ms-dot:nth-child(2) { background: #febc2e; }
+.pc3 .ms-dot:nth-child(3) { background: #28c840; }
+.pc3 .ms-body   { background: linear-gradient(135deg, #0e1117 60%, #1a0533); }
+.pc3 .ms-line   { background: rgba(160,80,255,.5); height: 5px; width: 55%; }
+.pc3 .ms-rect   { background: rgba(160,80,255,.18); height: 28px; }
+
+/* card 4 – warm minimal */
+.pc4 .ms-bar    { background: #2d2417; }
+.pc4 .ms-dot:nth-child(1) { background: #ff5f57; }
+.pc4 .ms-dot:nth-child(2) { background: #febc2e; }
+.pc4 .ms-dot:nth-child(3) { background: #28c840; }
+.pc4 .ms-body   { background: #f7f0e6; }
+.pc4 .ms-line   { background: #8a6a40; height: 5px; width: 65%; }
+.pc4 .ms-rect   { background: #e8d8c0; height: 28px; }
+
+/* ─── SECTION DIVIDER ──────────────────────── */
+.section-divider {
+  padding: 0 6%;
+  display: flex; align-items: center; gap: 20px;
+  max-width: 1200px; margin: 0 auto 60px;
+}
+.div-label {
+  font-size: .65rem; font-weight: 700; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--accent); white-space: nowrap;
+}
+.div-line { flex: 1; height: 1px; background: rgba(255,255,255,.08); }
+.div-count {
+  font-family: 'Syne', sans-serif; font-size: .8rem;
+  color: rgba(255,255,255,.2); white-space: nowrap;
+}
+
+/* ─── PORTFOLIO SECTION ─────────────────────── */
+.portfolio { padding: 60px 6% 120px; }
+.portfolio-inner { max-width: 1200px; margin: 0 auto; }
+
+.port-header {
+  display: grid; grid-template-columns: 1fr auto; align-items: end;
+  margin-bottom: 70px;
+}
+.port-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 900; line-height: 1.05;
+}
+.port-title em { font-style: italic; color: var(--accent); }
+.port-sub {
+  font-size: .85rem; font-weight: 300; line-height: 1.75;
+  color: rgba(255,255,255,.45); max-width: 300px; text-align: right;
+}
+
+/* ─── WORK CARDS ────────────────────────────── */
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.work-card {
+  position: relative; border-radius: var(--r);
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  border: 1px solid var(--border);
+  transition: transform .4s cubic-bezier(.22,.68,0,1.2), box-shadow .4s;
+  group: true;
+}
+.work-card:hover { transform: translateY(-8px); box-shadow: 0 32px 64px rgba(0,0,0,.5); }
+.work-card:hover .card-overlay { opacity: 1; }
+.work-card:hover .card-arrow { transform: translate(4px, -4px); opacity: 1; }
+.work-card:hover .card-preview { transform: scale(1.04); }
+
+/* card mock viewport */
+.card-preview {
+  width: 100%; aspect-ratio: 16/10;
+  transition: transform .5s ease;
+  position: relative; overflow: hidden;
+}
+
+/* CARD 1 — E-Commerce / Fashion */
+.ck1 { background: #0a0a12; }
+.ck1 .mock-nav {
+  height: 42px; background: #0f0f1a;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  display: flex; align-items: center; padding: 0 20px;
+  justify-content: space-between;
+}
+.ck1 .mock-logo {
+  font-family: 'Playfair Display', serif; font-size: .9rem; font-style: italic;
+  color: #c8a96e; letter-spacing: 1px;
+}
+.ck1 .mock-links { display: flex; gap: 14px; }
+.ck1 .mock-link { width: 30px; height: 5px; background: rgba(255,255,255,.15); border-radius: 2px; }
+.ck1 .mock-hero {
+  padding: 24px 20px 12px;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: center;
+}
+.ck1 .mock-text { display: flex; flex-direction: column; gap: 7px; }
+.ck1 .mock-h1-a { height: 8px; width: 90%; background: rgba(200,169,110,.7); border-radius: 2px; }
+.ck1 .mock-h1-b { height: 8px; width: 70%; background: rgba(200,169,110,.45); border-radius: 2px; }
+.ck1 .mock-p  { height: 4px; background: rgba(255,255,255,.15); border-radius: 2px; }
+.ck1 .mock-btn { height: 20px; width: 70px; background: #c8a96e; border-radius: 4px; margin-top: 4px; }
+.ck1 .mock-img { aspect-ratio: 1; background: linear-gradient(135deg, #1a1a2a, #2a1a3a); border-radius: 8px; position: relative; overflow: hidden; }
+.ck1 .mock-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,169,110,.15), transparent);
+}
+.ck1 .mock-grid { padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ck1 .mock-item { aspect-ratio: 3/4; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+
+/* CARD 2 — SaaS Dashboard */
+.ck2 { background: #f0f4ff; }
+.ck2 .mock-nav {
+  height: 40px; background: #fff;
+  border-bottom: 1px solid #e8edf8;
+  display: flex; align-items: center; padding: 0 20px;
+  justify-content: space-between;
+}
+.ck2 .mock-logo { font-family: 'Syne', sans-serif; font-size: .75rem; font-weight: 800; color: #3b5bdb; letter-spacing: 1px; }
+.ck2 .mock-links { display: flex; gap: 10px; }
+.ck2 .mock-link { width: 28px; height: 5px; background: #dde4f7; border-radius: 2px; }
+.ck2 .mock-dash {
+  display: grid; grid-template-columns: 65px 1fr; height: calc(100% - 40px);
+}
+.ck2 .mock-sidebar { background: #fff; border-right: 1px solid #e8edf8; padding: 12px 8px; display: flex; flex-direction: column; gap: 6px; }
+.ck2 .side-item { height: 18px; border-radius: 5px; background: #f0f4ff; }
+.ck2 .side-item.active { background: #3b5bdb; }
+.ck2 .mock-main { padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #f0f4ff; }
+.ck2 .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ck2 .kpi { background: #fff; border-radius: 6px; padding: 8px; }
+.ck2 .kpi-val { height: 8px; width: 55%; background: #3b5bdb; border-radius: 2px; margin-bottom: 4px; }
+.ck2 .kpi-lbl { height: 4px; width: 80%; background: #dde4f7; border-radius: 2px; }
+.ck2 .chart-area { background: #fff; border-radius: 6px; flex: 1; padding: 8px; display: flex; align-items: flex-end; gap: 4px; }
+.ck2 .bar { flex: 1; background: #dde4f7; border-radius: 2px 2px 0 0; }
+.ck2 .bar.hi { background: #3b5bdb; }
+
+/* CARD 3 — Creative Agency */
+.ck3 { background: #0c0c14; }
+.ck3 .mock-nav {
+  height: 40px; background: transparent;
+  display: flex; align-items: center; padding: 0 20px;
+  justify-content: space-between; position: relative; z-index: 2;
+}
+.ck3 .mock-logo { font-family: 'Syne', sans-serif; font-size: .75rem; font-weight: 800; color: #fff; letter-spacing: 3px; text-transform: uppercase; }
+.ck3 .mock-links { display: flex; gap: 10px; }
+.ck3 .mock-link { width: 28px; height: 4px; background: rgba(255,255,255,.2); border-radius: 2px; }
+.ck3 .mock-hero-ag {
+  position: relative; padding: 10px 20px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ck3 .ag-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(120,40,255,.35) 0%, transparent 65%);
+}
+.ck3 .ag-tag { height: 10px; width: 80px; background: rgba(160,80,255,.5); border-radius: 10px; position: relative; z-index: 2; }
+.ck3 .ag-h1 { height: 10px; width: 85%; background: rgba(255,255,255,.8); border-radius: 2px; position: relative; z-index: 2; }
+.ck3 .ag-h2 { height: 10px; width: 65%; background: rgba(255,255,255,.4); border-radius: 2px; position: relative; z-index: 2; }
+.ck3 .ag-cta { height: 18px; width: 80px; background: rgba(160,80,255,.8); border-radius: 4px; position: relative; z-index: 2; margin-top: 4px; }
+.ck3 .ag-works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 20px; }
+.ck3 .ag-work { aspect-ratio: 1; border-radius: 5px; border: 1px solid rgba(255,255,255,.08); }
+.ck3 .ag-work:nth-child(1) { background: rgba(120,40,255,.25); }
+.ck3 .ag-work:nth-child(2) { background: rgba(40,200,255,.15); }
+.ck3 .ag-work:nth-child(3) { background: rgba(255,80,120,.15); }
+.ck3 .ag-work:nth-child(4) { background: rgba(255,200,40,.12); }
+
+/* CARD 4 — Restaurant / Lifestyle */
+.ck4 { background: #1a1208; }
+.ck4 .mock-nav {
+  height: 40px; background: #1a1208;
+  display: flex; align-items: center; padding: 0 20px;
+  justify-content: space-between;
+}
+.ck4 .mock-logo { font-family: 'Playfair Display', serif; font-size: .85rem; font-style: italic; color: #c8a96e; }
+.ck4 .mock-links { display: flex; gap: 10px; }
+.ck4 .mock-link { width: 28px; height: 4px; background: rgba(200,169,110,.25); border-radius: 2px; }
+.ck4 .mock-hero-rs {
+  display: grid; grid-template-columns: 1fr 1fr; height: calc(100% - 40px);
+}
+.ck4 .rs-img {
+  background: linear-gradient(160deg, #3a2508, #1a1208);
+  position: relative; overflow: hidden;
+}
+.ck4 .rs-img::before {
+  content: '🍽';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-size: 2.5rem; opacity: .35;
+}
+.ck4 .rs-content { background: #0f0a04; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.ck4 .rs-tag { height: 5px; width: 50px; background: rgba(200,169,110,.5); border-radius: 2px; }
+.ck4 .rs-h { height: 7px; background: rgba(200,169,110,.8); border-radius: 2px; }
+.ck4 .rs-h2 { height: 7px; width: 70%; background: rgba(200,169,110,.5); border-radius: 2px; }
+.ck4 .rs-p { height: 4px; background: rgba(255,255,255,.12); border-radius: 2px; }
+.ck4 .rs-btn { height: 18px; width: 70px; background: #c8a96e; border-radius: 3px; margin-top: 4px; }
+
+/* card bottom info */
+.card-info {
+  padding: 22px 26px;
+  background: var(--ink2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-meta { }
+.card-cat {
+  font-size: .62rem; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
+}
+.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700; color: #fff;
+}
+.card-tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.tag {
+  font-size: .6rem; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px; border-radius: 50px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.5);
+}
+.card-arrow {
+  width: 48px; height: 48px;
+  border: 1px solid rgba(200,169,110,.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--accent);
+  flex-shrink: 0;
+  transition: transform .3s ease, opacity .3s, background .3s;
+  opacity: .6;
+}
+.work-card:hover .card-arrow { background: rgba(200,169,110,.12); }
+
+/* card overlay */
+.card-overlay {
+  position: absolute; inset: 0;
+  background: rgba(200,169,110,.04);
+  border: 2px solid rgba(200,169,110,.35);
+  border-radius: var(--r);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+/* ─── SERVICES ROW ──────────────────────────── */
+.services {
+  padding: 30px 6% 100px;
+}
+.services-inner { max-width: 1200px; margin: 0 auto; }
+.services-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700; margin-bottom: 36px;
+  color: rgba(255,255,255,.9);
+}
+.services-title em { font-style: italic; color: var(--accent); }
+.services-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,.06); border-radius: 12px; overflow: hidden; }
+.svc {
+  padding: 28px 24px;
+  background: var(--ink2);
+  transition: background .25s;
+}
+.svc:hover { background: var(--ink3); }
+.svc-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: rgba(200,169,110,.25); margin-bottom: 14px; }
+.svc-name { font-size: .95rem; font-weight: 500; color: #fff; margin-bottom: 8px; }
+.svc-desc { font-size: .78rem; font-weight: 300; line-height: 1.65; color: rgba(255,255,255,.4); }
+
+/* ─── CTA ───────────────────────────────────── */
+.cta-section {
+  padding: 100px 6%;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,169,110,.08) 0%, transparent 60%);
+}
+.cta-inner {
+  max-width: 900px; margin: 0 auto;
+  position: relative; z-index: 2;
+  text-align: center;
+}
+.cta-eyebrow {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin-bottom: 24px;
+}
+.cta-line { width: 40px; height: 1px; background: var(--accent); }
+.cta-lbl { font-size: .68rem; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--accent); }
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900; line-height: 1.05;
+}
+.cta-title em { font-style: italic; color: var(--accent); display: block; }
+.cta-sub {
+  margin-top: 20px;
+  font-size: .88rem; font-weight: 300; line-height: 1.8;
+  color: rgba(255,255,255,.45); max-width: 480px; margin-inline: auto;
+}
+.cta-btns { display: flex; justify-content: center; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
+.btn-gold {
+  background: var(--accent);
+  color: var(--ink);
+  font-size: .78rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 38px; border-radius: 50px;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 30px rgba(200,169,110,.3);
+}
+.btn-gold:hover { background: var(--accent2); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(200,169,110,.45); }
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.75);
+  font-size: .78rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 15px 34px; border-radius: 50px;
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── FOOTER ────────────────────────────────── */
+footer {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 36px 6%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.foot-brand {
+  font-family: 'Syne', sans-serif; font-size: .85rem; font-weight: 800;
+  letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.5);
+}
+.foot-brand em { color: var(--accent); font-style: normal; }
+.foot-copy { font-size: .72rem; color: rgba(255,255,255,.22); }
+.foot-links { display: flex; gap: 24px; }
+.foot-links a {
+  font-size: .68rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,.3);
+  text-decoration: none; transition: color .2s;
+}
+.foot-links a:hover { color: var(--accent); }
+
+/* ─── ANIMATIONS ────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-preview { display: none; }
+  .works-grid { grid-template-columns: 1fr; }
+  .port-header { grid-template-columns: 1fr; gap: 16px; }
+  .port-sub { text-align: left; }
+  .services-row { grid-template-columns: 1fr 1fr; }
+  nav .nav-right a:not(.nav-cta) { display: none; }
+}
+@media (max-width: 560px) {
+  .services-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-brand">KHALID<em>.</em></a>
+  <div class="nav-right">
+    <a href="#portfolio">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:akh.khalid@gmail.com" class="nav-cta">Let's Talk</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Web Designer & Digital Creative</span>
+      </div>
+      <h1 class="hero-title">
+        Crafting Digital
+        <em>Experiences</em>
+        That Convert.
+      </h1>
+      <p class="hero-desc">
+        Saya merancang website modern yang tidak hanya indah secara visual — tetapi juga strategis, cepat, dan menghasilkan. 10+ tahun pengalaman, ratusan klien puas.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <div class="num">120+</div>
+          <div class="lbl">Proyek Selesai</div>
+        </div>
+        <div class="meta-sep"></div>
+        <div class="hero-stat">
+          <div class="num">10+</div>
+          <div class="lbl">Tahun Pengalaman</div>
+        </div>
+        <div class="meta-sep"></div>
+        <div class="hero-stat">
+          <div class="num">98%</div>
+          <div class="lbl">Klien Puas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- mini preview grid -->
+    <div class="hero-preview">
+      <div class="prev-card">
+        <div class="prev-screen pc1">
+          <div class="ms-bar">
+            <div class="ms-dot"></div><div class="ms-dot"></div><div class="ms-dot"></div>
+          </div>
+          <div class="ms-body">
+            <div class="ms-line"></div>
+            <div class="ms-rect"></div>
+            <div class="ms-line" style="width:40%;margin-top:4px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="prev-card">
+        <div class="prev-screen pc2">
+          <div class="ms-bar">
+            <div class="ms-dot"></div><div class="ms-dot"></div><div class="ms-dot"></div>
+          </div>
+          <div class="ms-body">
+            <div class="ms-line"></div>
+            <div class="ms-rect"></div>
+          </div>
+        </div>
+      </div>
+      <div class="prev-card">
+        <div class="prev-screen pc3">
+          <div class="ms-bar">
+            <div class="ms-dot"></div><div class="ms-dot"></div><div class="ms-dot"></div>
+          </div>
+          <div class="ms-body">
+            <div class="ms-line" style="background:rgba(160,80,255,.5)"></div>
+            <div class="ms-rect" style="background:rgba(160,80,255,.18)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="prev-card">
+        <div class="prev-screen pc4">
+          <div class="ms-bar" style="background:#2d2417">
+            <div class="ms-dot"></div><div class="ms-dot"></div><div class="ms-dot"></div>
+          </div>
+          <div class="ms-body" style="background:#f7f0e6">
+            <div class="ms-line" style="background:#8a6a40"></div>
+            <div class="ms-rect" style="background:#e8d8c0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO ── -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-inner">
+
+    <div class="section-divider" style="padding:0;margin-bottom:50px;">
+      <span class="div-label">Selected Work</span>
+      <div class="div-line"></div>
+      <span class="div-count">04 Projects</span>
+    </div>
+
+    <div class="port-header reveal">
+      <div>
+        <h2 class="port-title">
+          Recent<br /><em>Projects</em>
+        </h2>
+      </div>
+      <p class="port-sub">
+        Setiap karya dirancang dengan presisi dan tujuan yang jelas — bukan sekadar cantik, tapi berfungsi.
+      </p>
+    </div>
+
+    <div class="works-grid">
+
+      <!-- PROJECT 1 – E-Commerce -->
+      <a class="work-card reveal" href="https://akhkhalid.github.io/haris/satu.html" target="_blank">
+        <div class="card-preview ck1">
+          <div class="mock-nav">
+            <span class="mock-logo"></span>
+            <div class="mock-links">
+              <div class="mock-link"></div>
+              <div class="mock-link"></div>
+              <div class="mock-link"></div>
+            </div>
+          </div>
+          <div class="mock-hero">
+            <div class="mock-text">
+              <div class="mock-h1-a"></div>
+              <div class="mock-h1-b"></div>
+              <div class="mock-p"></div>
+              <div class="mock-p" style="width:85%"></div>
+              <div class="mock-btn"></div>
+            </div>
+            <div class="mock-img"></div>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-item"></div>
+            <div class="mock-item"></div>
+            <div class="mock-item"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-meta">
+            <div class="card-cat">.</div>
+            <div class="card-name">Desain 1</div>
+            <div class="card-tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Dark Theme</span>
+              <span class="tag">Shopify</span>
+            </div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+        <div class="card-overlay"></div>
+      </a>
+
+      <!-- PROJECT 2 – SaaS Dashboard -->
+      <a class="work-card reveal" href="https://akhkhalid.github.io/haris/dua.html" target="_blank">
+        <div class="card-preview ck2">
+          <div class="mock-nav">
+            <span class="mock-logo">METRIK</span>
+            <div class="mock-links">
+              <div class="mock-link"></div>
+              <div class="mock-link"></div>
+            </div>
+          </div>
+          <div class="mock-dash">
+            <div class="mock-sidebar">
+              <div class="side-item active"></div>
+              <div class="side-item"></div>
+              <div class="side-item"></div>
+              <div class="side-item"></div>
+              <div class="side-item"></div>
+            </div>
+            <div class="mock-main">
+              <div class="kpi-row">
+                <div class="kpi"><div class="kpi-val"></div><div class="kpi-lbl"></div></div>
+                <div class="kpi"><div class="kpi-val" style="background:#7c4dff"></div><div class="kpi-lbl"></div></div>
+                <div class="kpi"><div class="kpi-val" style="background:#00bcd4"></div><div class="kpi-lbl"></div></div>
+              </div>
+              <div class="chart-area">
+                <div class="bar" style="height:40%"></div>
+                <div class="bar hi" style="height:70%"></div>
+                <div class="bar" style="height:55%"></div>
+                <div class="bar hi" style="height:85%"></div>
+                <div class="bar" style="height:60%"></div>
+                <div class="bar hi" style="height:90%"></div>
+                <div class="bar" style="height:45%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-meta">
+            <div class="card-cat"></div>
+            <div class="card-name">Desain 2</div>
+            <div class="card-tags">
+              <span class="tag">Dashboard</span>
+              <span class="tag">Light UI</span>
+              <span class="tag">React</span>
+            </div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+        <div class="card-overlay"></div>
+      </a>
+
+      <!-- PROJECT 3 – Agency -->
+      <a class="work-card reveal" href="https://akhkhalid.github.io/haris/tiga.html" target="_blank">
+        <div class="card-preview ck3">
+          <div class="mock-nav">
+            <span class="mock-logo">VOID</span>
+            <div class="mock-links">
+              <div class="mock-link"></div>
+              <div class="mock-link"></div>
+              <div class="mock-link"></div>
+            </div>
+          </div>
+          <div class="mock-hero-ag">
+            <div class="ag-bg"></div>
+            <div class="ag-tag"></div>
+            <div class="ag-h1"></div>
+            <div class="ag-h2"></div>
+            <div class="ag-cta"></div>
+          </div>
+          <div class="ag-works">
+            <div class="ag-work"></div>
+            <div class="ag-work"></div>
+            <div class="ag-work"></div>
+            <div class="ag-work"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-meta">
+            <div class="card-cat"></div>
+            <div class="card-name">Desain 3</div>
+            <div class="card-tags">
+              <span class="tag">Branding</span>
+              <span class="tag">Dark Neon</span>
+              <span class="tag">GSAP</span>
+            </div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+        <div class="card-overlay"></div>
+      </a>
+
+      <!-- PROJECT 4 – Restaurant -->
+      <a class="work-card reveal" href="https://akhkhalid.github.io/haris/empat.html" target="_blank">
+        <div class="card-preview ck4">
+          <div class="mock-nav">
+            <span class="mock-logo">Saveur</span>
+            <div class="mock-links">
+              <div class="mock-link"></div>
+              <div class="mock-link"></div>
+            </div>
+          </div>
+          <div class="mock-hero-rs">
+            <div class="rs-img"></div>
+            <div class="rs-content">
+              <div class="rs-tag"></div>
+              <div class="rs-h"></div>
+              <div class="rs-h2"></div>
+              <div class="rs-p"></div>
+              <div class="rs-p" style="width:80%"></div>
+              <div class="rs-btn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-meta">
+            <div class="card-cat"></div>
+            <div class="card-name">Desain 4</div>
+            <div class="card-tags">
+              <span class="tag">Warm Minimal</span>
+              <span class="tag">Booking</span>
+              <span class="tag">WordPress</span>
+            </div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+        <div class="card-overlay"></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-divider" style="padding:0;margin-bottom:32px;">
+      <span class="div-label">What I Do</span>
+      <div class="div-line"></div>
+    </div>
+    <h3 class="services-title reveal">Layanan <em>Unggulan</em></h3>
+    <div class="services-row reveal">
+      <div class="svc">
+        <div class="svc-num">01</div>
+        <div class="svc-name">UI/UX Design</div>
+        <div class="svc-desc">Desain antarmuka yang intuitif, menarik, dan berpusat pada pengguna. Wireframe hingga prototype siap dev.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num">02</div>
+        <div class="svc-name">Landing Page</div>
+        <div class="svc-desc">Landing page yang dirancang untuk konversi tinggi. Cepat, responsif, dan persuasif secara visual.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num">03</div>
+        <div class="svc-name">Web Development</div>
+        <div class="svc-desc">Implementasi frontend modern dengan HTML/CSS/JS, React, atau CMS seperti WordPress & Webflow.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num">04</div>
+        <div class="svc-name">Brand Identity</div>
+        <div class="svc-desc">Identitas visual yang kohesif — logo, color palette, typography, hingga panduan brand lengkap.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <div class="cta-eyebrow">
+      <div class="cta-line"></div>
+      <span class="cta-lbl">Mulai Proyek Anda</span>
+      <div class="cta-line"></div>
+    </div>
+    <h2 class="cta-title">
+      Siap Wujudkan
+      <em>Ide Anda?</em>
+    </h2>
+    <p class="cta-sub">
+      Hubungi saya sekarang dan dapatkan konsultasi gratis. Bersama, kita bangun website yang tidak hanya indah — tapi bekerja untuk bisnis Anda.
+    </p>
+    <div class="cta-btns">
+      <a href="mailto:hello@yourname.com" class="btn-gold">✉ Kirim Email</a>
+      <a href="https://wa.me/628xxxxxxxxxx" class="btn-ghost">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="foot-brand">Your<em>.</em>Name</span>
+  <span class="foot-copy">© 2025 · All Rights Reserved</span>
+  <div class="foot-links">
+    <a href="#portfolio">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+/* cursor */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function lerp() {
+  rx += (mx - rx) * .14; ry += (my - ry) * .14;
+  cursor.style.left = mx + 'px'; cursor.style.top  = my + 'px';
+  ring.style.left   = rx + 'px'; ring.style.top    = ry + 'px';
+  requestAnimationFrame(lerp);
+})();
+
+/* scroll reveal */
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 100);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revEls.forEach(el => obs.observe(el));
+
+/* nav shrink on scroll */
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.padding =
+    window.scrollY > 60 ? '16px 6%' : '24px 6%';
+});
+</script>
+</body>
+</html>
